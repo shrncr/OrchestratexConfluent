@@ -233,10 +233,6 @@ def test_get_store_account_splits_the_contact_name():
 CART = yaml.safe_load((ROOT / "agents" / "cart_reminder_agent.yaml").read_text(encoding="utf-8"))
 
 
-def test_cart_reminder_uses_no_hubspot():
-    assert "hubspot" not in (ROOT / "agents" / "cart_reminder_agent.yaml").read_text(encoding="utf-8").lower()
-
-
 # What `orchestrate connections list -v` shows in a shared environment (one entry per app id and environment).
 def _conn(app_id, env, scheme=None):
     return {"app_id": app_id, "environment": env, "security_scheme": scheme}

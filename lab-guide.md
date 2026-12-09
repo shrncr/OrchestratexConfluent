@@ -713,7 +713,18 @@ You built an event-driven system end to end:
 
 No consumer code, no polling. Events arrive, and agents act on them.
 
-> **[AUTHOR TODO]** Add next steps or links (Confluent and Orchestrate docs, the MCP approach from 5.1).
+## Next steps
+
+Some ideas to take it further:
+- **Change the rules.** Edit the `priority` thresholds in `logistics_orders_at_risk.sql`, or the rep-alert threshold in an agent's instructions, and see how the agents' decisions change.
+- **Add a fourth agent.** The store already sends `quote_requested` events to `store.clickstream.events`. Write a Flink statement that keeps only those events, and an agent that drafts a reply to each quote request.
+- **Try the other approach from 5.1.** Connect an Orchestrate agent to the Confluent MCP server, and ask it in chat to list your topics or show your Flink statements.
+
+Learn more:
+- [Confluent Cloud for Apache Flink](https://docs.confluent.io/cloud/current/flink/overview.html)
+- [Confluent Schema Registry](https://docs.confluent.io/cloud/current/sr/index.html)
+- [Confluent MCP server](https://github.com/confluentinc/mcp-confluent)
+- [watsonx Orchestrate Agent Development Kit (ADK)](https://developer.watson-orchestrate.ibm.com/)
 
 ## Clean up
 
@@ -722,7 +733,32 @@ When you're done, stop anything that uses trial credits:
 2. In Orchestrate, turn off or delete your three triggers.
 3. Stop the store: press Ctrl+C in both terminals.
 
-> **[AUTHOR TODO]** Say whether participants should delete their imported agents and tools from a shared environment, and how.
+4. If you share the Orchestrate environment with others, remove your agents, tools and Slack connection, so the environment stays tidy. Delete your triggers first (step 2), then run the commands below with your initials.
+
+```bash
+# macOS / Linux
+I=sj   # your initials
+for a in order_placed_agent late_order_resolution_agent cart_reminder_agent; do
+  orchestrate agents remove -n "${a}_$I" -k native
+done
+for t in get_store_account get_store_product format_timestamp notify_sales_rep send_email_gmail          normalize_order_times get_customer_profile check_alternate_inventory expedite_shipment          issue_credit escalate_to_human; do
+  orchestrate tools remove -n "${t}_$I"
+done
+orchestrate connections remove -a "slack_webhook_$I"
+```
+```powershell
+# Windows (PowerShell)
+$I = "sj"   # your initials
+"order_placed_agent", "late_order_resolution_agent", "cart_reminder_agent" |
+  ForEach-Object { orchestrate agents remove -n "$($_)_$I" -k native }
+"get_store_account", "get_store_product", "format_timestamp", "notify_sales_rep", "send_email_gmail",
+"normalize_order_times", "get_customer_profile", "check_alternate_inventory", "expedite_shipment",
+"issue_credit", "escalate_to_human" |
+  ForEach-Object { orchestrate tools remove -n "$($_)_$I" }
+orchestrate connections remove -a "slack_webhook_$I"
+```
+
+The agents are removed first, because they use the tools. **Don't remove the Google connection** (`google_ibm_…`): it's shared by everyone in the environment.
 
 ## Troubleshooting
 
@@ -738,13 +774,3 @@ When you're done, stop anything that uses trial credits:
 | Emails go to the wrong address | Run the import again with `--keep-credentials --lab-inbox <your address>`, then deploy again. |
 | Nothing is posted to Slack | No webhook was given, or the URL is wrong. Set it with `set_credentials.sh` / `set_credentials.ps1`, using the same initials. |
 | An agent never runs | Check the trigger's topic (7.3), that the agent is deployed (7.1) and that the Flink statement is running. |
-
----
-
-# Optional add-ons
-
-## HubSpot for the Cart Reminder agent
-
-Record each abandoned cart as a HubSpot contact and lead.
-
-> **[AUTHOR TODO]** HubSpot instructions are coming. The agent source currently has no HubSpot steps.
