@@ -1,0 +1,44 @@
+# ---- Secrets -------------------------------------------------------------------------------
+# Confluent API keys and secrets. Only the template (.env.example) is pushed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Generated files that contain your lab inbox address or agent output ----------------------
+# Import copies of the agents and tools, rebuilt on every import (they hold your initials and inbox).
+orchestrate/build/
+# Raw agent answers from run_agent_cases (they can contain email addresses and Slack details).
+orchestrate/tests/late_order_cases/out/
+
+# ---- Python ------------------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---- Node / Vite ---------------------------------------------------------------------------------
+node_modules/
+dist/
+.vite/
+*.local
+npm-debug.log*
+
+# ---- Editors and operating systems ---------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.drawio.bkp
+~$*
+
+# ---- Logs ------------------------------------------------------------------------------------------
+*.log

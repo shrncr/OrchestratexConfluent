@@ -1,0 +1,3 @@
+# store_tools.py and late_order_tools.py use only the standard library and the ADK.
+# escalation_tool.py (Slack) and gmail_tool.py (Gmail API) post with requests.
+requests

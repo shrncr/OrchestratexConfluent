@@ -1,0 +1,58 @@
+{
+  "tc1_expedite": {
+    "result": {"order_id": 50001, "status": "RESOLVED", "action": "EXPEDITE", "credit_amount": 0.00, "new_eta": "2026-12-09T14:00:00Z"},
+    "recommended_warehouse": "WH-DALLAS",
+    "required_tools": ["expedite_shipment"],
+    "forbidden_tools": ["issue_credit", "send_email_gmail", "escalate_to_human"],
+    "trace_must_contain": ["WH-DALLAS"]
+  },
+  "tc2_expedite_too_expensive": {
+    "result": {"order_id": 50002, "status": "RESOLVED", "action": "NOTIFY_WITH_CREDIT", "credit_amount": 34.90, "new_eta": "2026-12-11T18:00:00Z"},
+    "recommended_warehouse": null,
+    "required_tools": ["issue_credit", "send_email_gmail"],
+    "forbidden_tools": ["expedite_shipment", "escalate_to_human"],
+    "trace_must_contain": []
+  },
+  "tc3_out_of_stock": {
+    "result": {"order_id": 50003, "status": "RESOLVED", "action": "NOTIFY_WITH_CREDIT", "credit_amount": 74.70, "new_eta": "2026-12-10T02:00:00Z"},
+    "recommended_warehouse": null,
+    "required_tools": ["issue_credit", "send_email_gmail"],
+    "forbidden_tools": ["expedite_shipment", "escalate_to_human"],
+    "trace_must_contain": []
+  },
+  "tc4_too_slow": {
+    "result": {"order_id": 50004, "status": "RESOLVED", "action": "NOTIFY_ONLY", "credit_amount": 0.00, "new_eta": "2026-12-10T20:00:00Z"},
+    "recommended_warehouse": null,
+    "required_tools": ["send_email_gmail"],
+    "forbidden_tools": ["issue_credit", "expedite_shipment", "escalate_to_human"],
+    "trace_must_contain": []
+  },
+  "tc5_escalate_high": {
+    "result": {"order_id": 50005, "status": "ESCALATED", "action": "ESCALATE", "credit_amount": 0.00, "new_eta": "2026-12-11T18:00:00Z"},
+    "recommended_warehouse": "WH-DALLAS",
+    "required_tools": ["escalate_to_human"],
+    "forbidden_tools": ["expedite_shipment", "issue_credit", "send_email_gmail"],
+    "trace_must_contain": ["WH-DALLAS"]
+  },
+  "tc6_escalate_credit_over_500": {
+    "result": {"order_id": 50006, "status": "ESCALATED", "action": "ESCALATE", "credit_amount": 0.00, "new_eta": "2026-12-10T18:00:00Z"},
+    "recommended_warehouse": null,
+    "required_tools": ["escalate_to_human"],
+    "forbidden_tools": ["expedite_shipment", "issue_credit", "send_email_gmail"],
+    "trace_must_contain": ["698"]
+  },
+  "tc7_escalate_platinum_late": {
+    "result": {"order_id": 50007, "status": "ESCALATED", "action": "ESCALATE", "credit_amount": 0.00, "new_eta": "2026-12-12T18:00:00Z"},
+    "recommended_warehouse": null,
+    "required_tools": ["escalate_to_human"],
+    "forbidden_tools": ["expedite_shipment", "issue_credit", "send_email_gmail"],
+    "trace_must_contain": []
+  },
+  "tc8_unknown_customer": {
+    "result": {"order_id": 50008, "status": "ESCALATED", "action": "ESCALATE", "credit_amount": 0.00, "new_eta": "2026-12-11T18:00:00Z"},
+    "recommended_warehouse": "WH-DALLAS",
+    "required_tools": ["escalate_to_human"],
+    "forbidden_tools": ["expedite_shipment", "issue_credit", "send_email_gmail"],
+    "trace_must_contain": []
+  }
+}

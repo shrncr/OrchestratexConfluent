@@ -1,0 +1,1 @@
+{"order_id": 5660217, "customer_id": "ACC-10034", "sku": "STO-VLH", "quantity": 2, "order_value": 45200.0, "warehouse_id": "WH-COLUMBUS", "shipment_id": 6660217, "carrier": "XPO", "delay_reason": "WAREHOUSE_BACKLOG", "promised_delivery_at": 1797780224512, "estimated_delivery_at": 1797953024512, "hours_late": 48, "priority": "HIGH", "detected_at": 1796743484512}

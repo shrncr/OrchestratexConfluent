@@ -1,0 +1,1 @@
+{"order_id":50003,"customer_id":"CUST-1004","sku":"SKU-DOCK-USB4","quantity":3,"order_value":747.00,"warehouse_id":"WH-COLUMBUS","shipment_id":70003,"carrier":"UPS","delay_reason":"Missed linehaul","promised_delivery_at":1796760000000,"estimated_delivery_at":1796868000000,"detected_at":1796652000000,"hours_late":30,"priority":"LOW"}

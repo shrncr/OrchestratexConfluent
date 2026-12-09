@@ -1,0 +1,38 @@
+{
+  "type": "record",
+  "name": "ClickstreamEvent",
+  "namespace": "com.stubstech.store",
+  "doc": "One shopper action on the Stubs Technology Supply web store. Topic: store.clickstream.events, key: session_id (string).",
+  "fields": [
+    {"name": "event_id", "type": "string", "doc": "Unique event id (UUID v4 string)."},
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "ClickstreamEventType",
+        "symbols": [
+          "page_viewed",
+          "product_viewed",
+          "pricing_viewed",
+          "cart_item_added",
+          "cart_item_removed",
+          "checkout_started",
+          "quote_requested",
+          "signed_out"
+        ]
+      }
+    },
+    {"name": "session_id", "type": "string"},
+    {"name": "account_id", "type": ["null", "string"], "default": null, "doc": "Null while the shopper is anonymous."},
+    {"name": "company_name", "type": ["null", "string"], "default": null},
+    {"name": "page", "type": ["null", "string"], "default": null, "doc": "Site path, e.g. /products/srv-ks2."},
+    {"name": "product_id", "type": ["null", "string"], "default": null},
+    {"name": "product_name", "type": ["null", "string"], "default": null},
+    {"name": "category", "type": ["null", "string"], "default": null},
+    {"name": "quantity", "type": ["null", "int"], "default": null, "doc": "For cart events: units added or removed by this action. For quotes: units requested."},
+    {"name": "unit_price", "type": ["null", "double"], "default": null, "doc": "USD per unit at the volume tier that applies."},
+    {"name": "cart_value", "type": "double", "doc": "Cart total in USD after this action."},
+    {"name": "cart_items", "type": ["null", "string"], "default": null, "doc": "Readable cart contents, set on signed_out only, e.g. '2 x Keystone 2U Dual-Socket Server ($20,900 each)'."},
+    {"name": "event_time", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

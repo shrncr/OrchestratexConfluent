@@ -1,0 +1,50 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.demo.logistics",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "int"
+    },
+    {
+      "name": "customer_id",
+      "type": "string"
+    },
+    {
+      "name": "sku",
+      "type": "string"
+    },
+    {
+      "name": "quantity",
+      "type": "int"
+    },
+    {
+      "name": "order_value",
+      "type": "double"
+    },
+    {
+      "name": "warehouse_id",
+      "type": "string"
+    },
+    {
+      "name": "promised_delivery_at",
+      "type": {
+        "type": "long",
+        "connect.version": 1,
+        "connect.name": "org.apache.kafka.connect.data.Timestamp",
+        "logicalType": "timestamp-millis"
+      }
+    },
+    {
+      "name": "created_at",
+      "type": {
+        "type": "long",
+        "connect.version": 1,
+        "connect.name": "org.apache.kafka.connect.data.Timestamp",
+        "logicalType": "timestamp-millis"
+      }
+    }
+  ],
+  "connect.name": "com.demo.logistics.OrderCreated"
+}

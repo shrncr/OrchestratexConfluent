@@ -1,0 +1,72 @@
+{
+  "type": "record",
+  "name": "ShipmentStatusChanged",
+  "namespace": "com.demo.logistics",
+  "fields": [
+    {
+      "name": "shipment_id",
+      "type": "int"
+    },
+    {
+      "name": "order_id",
+      "type": "int"
+    },
+    {
+      "name": "carrier",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "string",
+        "connect.parameters": {
+          "io.confluent.connect.avro.Enum": "com.demo.logistics.ShipmentStatus",
+          "io.confluent.connect.avro.Enum.LABEL_CREATED": "LABEL_CREATED",
+          "io.confluent.connect.avro.Enum.PICKED_UP": "PICKED_UP",
+          "io.confluent.connect.avro.Enum.IN_TRANSIT": "IN_TRANSIT",
+          "io.confluent.connect.avro.Enum.DELAYED": "DELAYED",
+          "io.confluent.connect.avro.Enum.OUT_FOR_DELIVERY": "OUT_FOR_DELIVERY",
+          "io.confluent.connect.avro.Enum.DELIVERED": "DELIVERED"
+        },
+        "connect.name": "com.demo.logistics.ShipmentStatus"
+      }
+    },
+    {
+      "name": "delay_reason",
+      "type": [
+        "null",
+        {
+          "type": "string",
+          "connect.parameters": {
+            "io.confluent.connect.avro.Enum": "com.demo.logistics.DelayReason",
+            "io.confluent.connect.avro.Enum.WEATHER": "WEATHER",
+            "io.confluent.connect.avro.Enum.CARRIER_CAPACITY": "CARRIER_CAPACITY",
+            "io.confluent.connect.avro.Enum.ADDRESS_ISSUE": "ADDRESS_ISSUE",
+            "io.confluent.connect.avro.Enum.WAREHOUSE_BACKLOG": "WAREHOUSE_BACKLOG"
+          },
+          "connect.name": "com.demo.logistics.DelayReason"
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "estimated_delivery_at",
+      "type": {
+        "type": "long",
+        "connect.version": 1,
+        "connect.name": "org.apache.kafka.connect.data.Timestamp",
+        "logicalType": "timestamp-millis"
+      }
+    },
+    {
+      "name": "event_time",
+      "type": {
+        "type": "long",
+        "connect.version": 1,
+        "connect.name": "org.apache.kafka.connect.data.Timestamp",
+        "logicalType": "timestamp-millis"
+      }
+    }
+  ],
+  "connect.name": "com.demo.logistics.ShipmentStatusChanged"
+}
