@@ -36,14 +36,25 @@ You need:
 - **A computer** with:
   - **Python 3.11 or later.** Check with `python --version`. On Windows, `py --version` also works.
   - **Node.js 20.19+ or 22.12+.** Check with `node --version`.
+  - **Git.** Check with `git --version`. Without Git, you can download the files as a zip instead (see below).
   - **A terminal.** On macOS and Linux, use Terminal. On Windows, use PowerShell.
 - **A Confluent Cloud account.** Part 1 shows how to create one.
 - **A watsonx Orchestrate environment.** Part 5 lists the options.
 - **A Google account.** The agents send their emails from it. Any Gmail account works.
 - **A Slack workspace where you can add an incoming webhook.** This is optional. Without it, rep alerts and escalations are only logged, and nothing is posted to Slack.
-- **The lab files:** the folder that contains `stubs-store/` and `orchestrate/`. This guide calls it the *lab folder*.
 
-> **[AUTHOR TODO]** Say where participants get the lab files: a Git repository URL (`git clone …`) or a zip download.
+## Get the lab files
+
+The lab files are on GitHub: <https://github.com/shrncr/OrchestratexConfluent>. Clone the repository and go into it:
+
+```bash
+git clone https://github.com/shrncr/OrchestratexConfluent.git
+cd OrchestratexConfluent
+```
+
+Without Git: on the repository page, click **Code → Download ZIP**, then unzip it.
+
+The `OrchestratexConfluent` folder contains `stubs-store/` and `orchestrate/`. This guide calls it the *lab folder*, and every command starts there unless a step says otherwise.
 
 ---
 
@@ -54,10 +65,6 @@ You need:
 1. Go to [confluent.io/get-started](https://www.confluent.io/get-started/) and sign up for a free trial.
 2. When you're asked for payment information, enter the promo code **`CONFLUENTDEV1`** instead of a credit card.
 
-`<img-here>` The Confluent Cloud sign-up page.
-
-`<img-here>` Where to enter the promo code.
-
 ## 1.2 Create your cluster
 
 New accounts start with an environment named `default`. You'll create the cluster in it.
@@ -67,10 +74,6 @@ New accounts start with an environment named `default`. You'll create the cluste
 3. Choose **Basic**. That's enough for this lab.
 4. Choose **AWS** and the region **us-east-2 (Ohio)**. The Flink compute pool you create in Part 3 must use the same cloud and region.
 5. Name the cluster, for example `stubs-lab`, and click **Launch cluster**.
-
-`<img-here>` The cluster type page with **Basic** selected.
-
-`<img-here>` The region page and the **Launch cluster** button.
 
 ## 1.3 Create your API keys and the `.env` file
 
@@ -100,14 +103,10 @@ Open `stubs-store/.env` in an editor. Fill in each value as you collect it in th
 ### Kafka cluster: bootstrap server and API key
 
 1. Open your cluster.
-2. Go to **Cluster settings → Endpoints** and copy the **Bootstrap server**. It looks like `pkc-xxxxx.us-east-1.aws.confluent.cloud:9092`. Put it in `BOOTSTRAP_SERVERS`.
+2. Go to **Cluster settings → Endpoints** and copy the **Bootstrap server**. It looks like `pkc-xxxxx.us-east-2.aws.confluent.cloud:9092`. Put it in `BOOTSTRAP_SERVERS`.
 3. Go to **API Keys** (inside the cluster) and click **Add key**.
 4. Choose **My account**, and scope the key to this cluster.
 5. Copy the key into `KAFKA_API_KEY` and the secret into `KAFKA_API_SECRET`.
-
-`<img-here>` Cluster settings → Endpoints, with the bootstrap server highlighted.
-
-`<img-here>` The Add API key dialog for the cluster.
 
 ### Schema Registry: endpoint and API key
 
@@ -115,10 +114,6 @@ Open `stubs-store/.env` in an editor. Fill in each value as you collect it in th
 2. Copy the **Endpoint**. It looks like `https://psrc-xxxxx.us-east-2.aws.confluent.cloud`. Put it in `SCHEMA_REGISTRY_URL`.
 3. Create an API key scoped to **Schema Registry**.
 4. Copy the key into `SR_API_KEY` and the secret into `SR_API_SECRET`.
-
-`<img-here>` The environment page with the Schema Registry endpoint.
-
-`<img-here>` Creating the Schema Registry API key.
 
 ### Cloud resource management key and organization ID
 
@@ -129,10 +124,6 @@ Only the Orchestrate triggers (Part 7) use these, but collect them now.
 3. Copy the key into `CONFLUENT_CLOUD_API_KEY` and the secret into `CONFLUENT_CLOUD_API_SECRET`.
 4. Open the menu at the top right again and click **Organization settings**.
 5. Copy the **Organization ID** (a UUID) into `CONFLUENT_ORG_ID`.
-
-`<img-here>` The Add API key dialog with **Cloud resource management** selected.
-
-`<img-here>` Organization settings with the Organization ID.
 
 **Check:** your `.env` now has a value on every line except `DRY_RUN=false`, which stays as it is.
 
@@ -216,20 +207,14 @@ The script:
 
 **Check:** the last line says `Ready: you can create the two Flink statements…`. In Confluent Cloud, **Topics** lists the three topics.
 
-`<img-here>` The Topics list showing the three topics.
-
 The other two topics are created by Flink in the next step. **Don't create them yourself:** a Flink `CREATE TABLE … AS` statement fails if its topic already exists.
 
 ## 3.2 Create a Flink compute pool and open a SQL workspace
 
-1. In the **default** environment, open **Flink** and click **Create compute pool**.
+1. In the **default** environment, open **Flink Management** and click **Create compute pool**.
 2. Pick the **same cloud and region as your cluster**: AWS, us-east-2. Then create the pool.
 3. When the pool is running, click **Open SQL workspace**.
 4. At the top of the workspace, set the catalog to **default** (your environment) and the database to your cluster.
-
-`<img-here>` Creating the compute pool, with the region matching the cluster.
-
-`<img-here>` The SQL workspace with the catalog and database set.
 
 **SQL workspace, Flink statement, query: they're the same thing here.** The SQL workspace is just the editor. When you run a query in it, Confluent runs it on Flink, as a *statement* in your compute pool. A `CREATE TABLE … AS SELECT …` query does two things:
 - It creates a new table, which is also a new Kafka topic with the same name.
@@ -264,8 +249,6 @@ An order record has the **promised** delivery date. A shipment update has the **
 
 **Check:** both statements show **Running**, and **Topics** now lists five topics. Leave both statements running for the rest of the lab.
 
-`<img-here>` Both Flink statements with status Running.
-
 ---
 
 # Part 4: Run the store
@@ -291,10 +274,6 @@ npm run dev
 Then open:
 - **The store:** <http://localhost:5173>
 - **The presenter page:** <http://localhost:5173/presenter>. It shows a live log of every event the backend sends, and has buttons for scripted journeys and shipment delays.
-
-`<img-here>` The store's home page.
-
-`<img-here>` The presenter page, with the live log and the **Delay a shipment** panel.
 
 ## 4.2 The code that talks to Confluent
 
@@ -331,8 +310,6 @@ self._producer.produce(topic, key=key_bytes, value=value, on_delivery=on_deliver
 - There's one message for your order. Its value shows the fields, decoded through Schema Registry.
 - `store.clickstream.events` has a message for each click you made.
 
-`<img-here>` The order message on `logistics.orders.created`.
-
 ## 4.4 Test: abandon a cart
 
 1. Sign in as **Halvorsen Freight Systems** and add a couple of servers to the cart.
@@ -340,10 +317,6 @@ self._producer.produce(topic, key=key_bytes, value=value, on_delivery=on_deliver
 3. In Confluent Cloud, look at the messages on:
    - `store.clickstream.events`: the latest message is `signed_out`, with `cart_value` and `cart_items`,
    - `store.carts.abandoned`: one message, written by your Flink statement.
-
-`<img-here>` The `signed_out` message on `store.clickstream.events`.
-
-`<img-here>` The matching message on `store.carts.abandoned`.
 
 ## Part 1–4 recap
 
@@ -389,8 +362,6 @@ Use one of these:
 - a TechZone environment,
 - a demo environment provisioned for you.
 
-`<img-here>` The watsonx Orchestrate home page after signing in.
-
 ## 5.3 Install the ADK and connect it to your environment
 
 1. Install the ADK. The lab was tested with version 2.5.0.
@@ -407,28 +378,17 @@ Use one of these:
 
 **Check:** `orchestrate agents list` runs without an error.
 
-> **[AUTHOR TODO]** Confirm where the instance URL and API key are for each environment type in 5.2. TechZone and IBM Cloud environments may differ.
-
-`<img-here>` Settings → API details, with the service instance URL and the Generate API key button.
-
 ## 5.4 Set up email (Gmail)
 
-All three agents send email with a custom tool, `send_email_gmail` (`orchestrate/tools/gmail_tool.py`). It calls the Gmail API using a **Google connection** that already exists in your Orchestrate environment. The import script (6.1) finds that connection and sets it up for you.
+All three agents send email with a custom tool, `send_email_gmail` (`orchestrate/tools/gmail_tool.py`). The tool is the lab's own code, but it has no Google credentials of its own. It signs in through Orchestrate's **prebuilt Google connection**, and it sends from whichever Google account is signed in on that connection.
 
-If no one has used a Google tool in this environment yet, create the connection first:
+The prebuilt connection's ID is `google_ibm_` followed by 8 characters, for example `google_ibm_184bdbd3`. The import script (6.1) finds it and configures it for draft and live, so you don't need to copy its name.
 
-1. In Orchestrate, open the tool catalog and add **Send email with Gmail**.
-2. Sign in to the Google account that should send the demo emails, and approve the access it asks for.
+To set it up, sign in to the Google account that should send the demo emails on that connection, and approve the access it asks for.
 
-This creates a connection named `google_ibm_` followed by 8 characters, for example `google_ibm_184bdbd3`. You don't need to copy its name.
+If you need help setting up the Google credentials, see this walkthrough: [Orchestrate with Jira and Gmail](https://www.sarahrnciar.com/blog/orch-jira-gmail).
 
-> **[AUTHOR TODO]** Add the exact clicks to reach the catalog and add the Gmail tool. Say whether the connection must be signed in again after the import configures it for draft and live.
-
-`<img-here>` The catalog entry **Send email with Gmail**.
-
-`<img-here>` The Google sign-in and consent screen.
-
-If you skip this step, the agents are imported without email. They still work, and report `email_delivery: skipped`. To add email later, create the connection, then run the import again with `--keep-credentials`.
+If the import finds no Google connection, it imports the agents without email. They still work, and report `email_delivery: skipped`. To add email later, set up the connection, then run the import again with `--keep-credentials`.
 
 ## 5.5 Set up Slack (optional)
 
@@ -437,8 +397,6 @@ Sales rep alerts (Order Placed and Cart Reminder agents) and escalations (Late O
 1. Follow Slack's guide: [Sending messages using incoming webhooks](https://api.slack.com/messaging/webhooks).
 2. Create an app, turn on **Incoming Webhooks** and add a webhook to a channel used only for this lab.
 3. Copy the URL. It starts with `https://hooks.slack.com/`.
-
-`<img-here>` The Slack app's Incoming Webhooks page, with the webhook URL.
 
 Without a webhook, alerts and escalations are still created and logged. They just aren't posted anywhere.
 
@@ -471,10 +429,6 @@ The script also prints the Google connection it found. It sets that connection u
 
 **Check:** the script ends without an error, and **Agent builder** in Orchestrate lists your three agents with your initials.
 
-`<img-here>` The end of the import output.
-
-`<img-here>` Agent builder listing the three agents with your initials.
-
 **Running it again:** run the same command with the same initials. It updates your copies. Add `--keep-credentials` to keep the Slack answer and inbox you gave before. Other options:
 - `--lab-inbox <address>`: give the inbox without being asked,
 - `--agent order_placed_agent`: import a single agent,
@@ -487,8 +441,6 @@ Before connecting any triggers, test each agent by pasting its sample event into
 1. Open the agent in **Agent builder**.
 2. Paste the contents of its `.sample_event.json` file (in `orchestrate/agents/`) into the chat preview, and send it.
 3. The agent calls its tools and ends with a JSON result.
-
-`<img-here>` An agent's chat preview, with a pasted sample event and the JSON result.
 
 ## 6.3 Order Placed Agent
 
@@ -563,25 +515,27 @@ What it does for each abandoned cart:
 
 ## 7.1 Deploy each agent
 
-Triggers run the **live** version of an agent, so each agent must be deployed first.
+Triggers run the **live** version of an agent, so each agent must be deployed first. Deploying takes two steps: you create a version, then you deploy that version to live.
 
-In **Agent builder**, open each agent and click **Deploy**. Or, from the command line (use your initials):
+For each agent:
 
-```bash
-orchestrate agents deploy -n order_placed_agent_<initials>
-orchestrate agents deploy -n late_order_resolution_agent_<initials>
-orchestrate agents deploy -n cart_reminder_agent_<initials>
-```
+1. Open the agent in **Agent builder**.
+2. **Create a version.** At the top right, click **Create version +**. Fill in:
+   - **Version name:** `v1`
+   - **Description:** leave it empty.
+   - **Version number:** `1.0.1`
 
-> **[AUTHOR TODO]** Confirm the UI steps. The outline says "create a version and then deploy", so there may be a version step before **Deploy**.
+   Then create the version.
+3. **Deploy it.** At the top center, switch to **Deploy**. This opens the deployment configuration page.
+4. Choose **Deploy to live**, choose the version you just created, and deploy it.
 
-`<img-here>` The agent's Deploy button and the version dialog.
+**Check:** back on the agent's **Build** screen, the **Triggers** section is now enabled, and you can click **Create pipeline**. Until the agent is deployed to live, the Triggers section stays disabled.
 
 ## 7.2 Create the Kafka connection (once)
 
 You create the Confluent connection with the first trigger, then reuse it for the other two. Every value is in your `stubs-store/.env`:
 
-| Field in the trigger form | Value from `.env` |
+| Field on the credentials page | Value from `.env` |
 |---|---|
 | Connection name | Your choice, for example `confluent-lab-<initials>` |
 | Confluent Cloud API Key | `CONFLUENT_CLOUD_API_KEY` |
@@ -594,64 +548,66 @@ You create the Confluent connection with the first trigger, then reuse it for th
 | Schema Registry API Secret | `SR_API_SECRET` |
 | Schema Registry URL | `SCHEMA_REGISTRY_URL` |
 
-> **[AUTHOR TODO]** Add where triggers are created in the Orchestrate UI (menu path or button).
-
-`<img-here>` Where to start creating a trigger.
-
-`<img-here>` The connection form, with the fields above.
-
 ## 7.3 Create the three triggers
+
+Each agent gets its own trigger, with its own topic and key field:
+
+| Agent | Input topic | Key field |
+|---|---|---|
+| Order Placed | `logistics.orders.created` | `order_id` |
+| Late Order Resolution | `logistics.orders.at-risk` | `order_id` |
+| Cart Reminder | `store.carts.abandoned` | `session_id` |
 
 For each agent:
 
-1. Start a new trigger and choose your Confluent connection.
-2. **Environment:** choose **default**.
-3. **Cluster:** choose the cluster you created in 1.2.
-4. **Topic:** use this table.
-
-   | Agent | Topic | Key field |
-   |---|---|---|
-   | Order Placed | `logistics.orders.created` | `order_id` |
-   | Late Order Resolution | `logistics.orders.at-risk` | `order_id` |
-   | Cart Reminder | `store.carts.abandoned` | `session_id` |
+1. Open the agent's **Build** screen in **Agent builder**. Under **Triggers**, click **Create pipeline +**.
+2. **Credentials:** for the first agent, create the Confluent connection with the values from 7.2. For the other two, choose the connection you already created.
+3. **Environment:** choose **default**.
+4. **Cluster:** choose the cluster you created in 1.2.
+5. **Select input topic:** the page lists every topic in your cluster. Click the agent's topic from the table above.
 
    For Cart Reminder, choose `store.carts.abandoned`, **not** `store.clickstream.events`. The clickstream topic gets a message for every click, so the agent would run on every page view.
-5. **Filter:** skip it.
-6. **Pipeline name:** `<agent>-trigger-<initials>`, for example `cart-reminder-trigger-sj`.
-7. **Key field:** use the table above.
-8. Choose the agent and save.
 
-> **[AUTHOR TODO]** Confirm what the trigger form calls the key field. Also confirm whether a new trigger starts at the newest message or the oldest one. If it starts at the oldest, the test orders and carts from Part 4 will run the agents as soon as the triggers are created, so warn participants or have them create the triggers before Part 4.
+   This page also has **Create new topic +**, which creates a topic from a name and an Avro schema. You don't need it in this lab: all five topics already exist.
+6. **Filter topic:** skip this page.
+7. **Configure your event-driven agent:** fill in both required fields, then create the pipeline.
+   - **Pipeline Name:** `<agent>-trigger-<initials>`, for example `cart-reminder-trigger-sj`.
+   - **Key Field:** a dropdown of every field in the topic you selected. Choose the key field from the table above.
 
-`<img-here>` Choosing the environment and the cluster.
-
-`<img-here>` Choosing the topic.
-
-`<img-here>` The pipeline name and key field.
+A trigger only reads messages that arrive **after** it's created. The test orders and carts from Part 4 don't run the agents.
 
 ## 7.4 Test a pipeline
 
-1. Open the menu (⋮) on a pipeline.
-2. Open its test page and click **Run test**.
+You can test a pipeline before using the store. The test sends a generated event to the pipeline's topic and follows it through the agent.
 
-> **[AUTHOR TODO]** The outline says "hit the kebab menu on a pipeline and then hit click. you will be taken to a page". Say which menu item to click, and what a passing test looks like.
+1. Open the menu (⋮) on your pipeline and click **Edit**. The page that opens shows the pipeline's details and how many events it has processed.
+2. Find the **Key Field** card. At its top right, click **Event builder**. This fills in an event with demo data that matches the topic's schema.
+3. At the bottom right of the card, click **Run test**.
+4. Scroll to the bottom of the card to follow the test run.
 
-`<img-here>` The pipeline's ⋮ menu.
+**Check:** the run shows all four steps:
 
-`<img-here>` The test page with **Run test**, and a passing result.
+```text
+Event dispatched to Kafka
+Event found in input topic: <topic_name>
+Agent responded to event
+Event found in output topic: <topic_name>-output-<id>
+```
+
+`<topic_name>` is your pipeline's input topic. Orchestrate creates the output topic for you.
+
+The test event is a real message on the topic. Expect it to appear in Confluent with the other messages. The agent can't tell that the demo data isn't a real event, so it handles it like any other one. If it decides to send an email or post to Slack, you'll get a real email or Slack message.
 
 ---
 
 # Part 8: Test end to end
 
-Now cause each event from the website and watch the agents react. You can check each run in three places:
-- the topic's messages in Confluent,
-- the agent's run in Orchestrate,
-- your inbox and Slack.
+Now cause each event from the website and watch the agents react. Besides the emails in your inbox and the posts in Slack, there are two places to see what an agent did:
 
-> **[AUTHOR TODO]** Add where participants see an agent's trigger runs and their results in Orchestrate.
+- **Orchestrate observability.** Open the menu (☰) in Orchestrate. Under **AgentOps**, click **Observability**. In the **Agent Activity** section, click your agent's name, then open the **Conversations** tab. Each triggered run shows up there as a conversation.
+- **The pipeline's output topic in Confluent.** Each time an agent responds to a trigger, its answer is written as a Kafka message to the pipeline's output topic, `<topic_name>-output-<id>`. For example, the Cart Reminder pipeline reads `store.carts.abandoned`, so its answers are on `store.carts.abandoned-output-<id>`. To find the exact name, open the pipeline's **Edit** page (7.4) and look for **Output Topic** in the pipeline information section.
 
-`<img-here>` A triggered agent run in Orchestrate.
+To check that the event itself reached Confluent, look at the input topic's messages, as in Part 4.
 
 ## 8.1 Order placed
 
@@ -663,10 +619,6 @@ Now cause each event from the website and watch the agents react. You can check 
 Shortcut: the **Small purchase** journey on the presenter page places the Pellham order for you.
 
 The store sends one record per shipped item. An order with two different products sends two confirmations. Support plans don't ship, so they send none.
-
-`<img-here>` The confirmation email in the inbox.
-
-`<img-here>` The rep alert in Slack.
 
 ## 8.2 Order delayed
 
@@ -684,10 +636,6 @@ Nothing writes shipment delays except the presenter page, so this agent only run
 2. On the presenter page, under **Delay a shipment**, click **Delay latest order (48h)**.
 3. **Expect:** priority MEDIUM. The agent ships the switch from **WH-TAMPA** (`RESOLVED`, action `EXPEDITE`). No email is sent, because the switch still arrives by the promised date.
 
-`<img-here>` The **Delay a shipment** panel on the presenter page.
-
-`<img-here>` The escalation post in Slack.
-
 ## 8.3 Abandoned cart
 
 1. In the store, sign in as **Halvorsen Freight Systems**, add a couple of servers, then click **Sign out** in the account menu.
@@ -699,8 +647,6 @@ Nothing writes shipment delays except the presenter page, so this agent only run
    - a rep alert in Slack, because Halvorsen is Strategic.
 
 **Negative check:** place an order, then sign out. The order empties the cart, so nothing reaches `store.carts.abandoned` and the agent doesn't run.
-
-`<img-here>` The cart reminder email.
 
 ---
 
@@ -732,7 +678,6 @@ When you're done, stop anything that uses trial credits:
 1. In Confluent Cloud, delete the two Flink statements and the compute pool, then the cluster.
 2. In Orchestrate, turn off or delete your three triggers.
 3. Stop the store: press Ctrl+C in both terminals.
-
 4. If you share the Orchestrate environment with others, remove your agents, tools and Slack connection, so the environment stays tidy. Delete your triggers first (step 2), then run the commands below with your initials.
 
 ```bash
@@ -741,7 +686,9 @@ I=sj   # your initials
 for a in order_placed_agent late_order_resolution_agent cart_reminder_agent; do
   orchestrate agents remove -n "${a}_$I" -k native
 done
-for t in get_store_account get_store_product format_timestamp notify_sales_rep send_email_gmail          normalize_order_times get_customer_profile check_alternate_inventory expedite_shipment          issue_credit escalate_to_human; do
+for t in get_store_account get_store_product format_timestamp notify_sales_rep send_email_gmail \
+         normalize_order_times get_customer_profile check_alternate_inventory expedite_shipment \
+         issue_credit escalate_to_human; do
   orchestrate tools remove -n "${t}_$I"
 done
 orchestrate connections remove -a "slack_webhook_$I"
@@ -771,6 +718,6 @@ The agents are removed first, because they use the tools. **Don't remove the Goo
 | A Flink statement can't find `cart_items` or the logistics columns | It ran before `create_topics.py`. Run the script, then delete and recreate the statement. |
 | Nothing arrives on `store.carts.abandoned` | You placed the order before signing out, so the cart was empty. Or the statement isn't running. |
 | No email arrives | Check the agent's result. `email_delivery: skipped` means there's no Google connection (5.4). `failed` means Gmail returned an error: sign in to the connection again. |
-| Emails go to the wrong address | Run the import again with `--keep-credentials --lab-inbox <your address>`, then deploy again. |
+| Emails go to the wrong address | Run the import again with `--keep-credentials --lab-inbox <your address>`. Then create a new version with a higher number, for example `1.0.2`, and deploy it to live (7.1). |
 | Nothing is posted to Slack | No webhook was given, or the URL is wrong. Set it with `set_credentials.sh` / `set_credentials.ps1`, using the same initials. |
 | An agent never runs | Check the trigger's topic (7.3), that the agent is deployed (7.1) and that the Flink statement is running. |

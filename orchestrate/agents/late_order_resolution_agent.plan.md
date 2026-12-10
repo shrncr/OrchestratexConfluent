@@ -5,7 +5,7 @@
 > mock data gained the store's accounts and SKUs; at-risk records come from the store through the presenter page
 > and Flink, with Orchestrate Kafka triggers instead of the HTTP sink and proxy described below; and import
 > goes through `orchestrate/import.sh` / `import.ps1`, which add initials and set up the optional Slack
-> connection (Google email is connected with OAuth in the Orchestrate catalog). See `late_order_resolution_agent.md` for the current walkthrough.
+> connection (Google email uses Orchestrate's prebuilt Google OAuth connection). See `late_order_resolution_agent.md` for the current walkthrough.
 
 # Late Order Resolution Agent: Implementation Plan
 

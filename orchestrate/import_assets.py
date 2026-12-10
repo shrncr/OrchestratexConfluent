@@ -29,8 +29,8 @@ What it does:
   3. For tools that need a connection of their own (Slack), creates it, configures it for draft and
      live, and sets its credentials. If you skip the credentials, an existing connection is left as
      it is and a new one is set to "disabled".
-     The Gmail tool instead uses the Google OAuth connection that already exists in your environment
-     (google_ibm_<8 characters>, created when a Google tool is added from the Orchestrate catalog).
+     The Gmail tool instead uses Orchestrate's prebuilt Google OAuth connection
+     (google_ibm_<8 characters>).
      The import finds it, configures it for draft and/or live ONLY where it has no configuration yet
      (an existing configuration and its credentials are never changed), and writes its app id into
      the tool. With no Google connection the Gmail tool is left out and the agents' instructions say
@@ -73,9 +73,9 @@ EXISTING_CONNECTIONS = {
         "pattern": r"^google_ibm_[a-z0-9]+$",
         "kind": "oauth_auth_code_flow",
         "label": "Google (Gmail)",
-        "missing": ("No Google connection (google_ibm_...) in this environment. Add a Google tool from the "
-                    "Orchestrate catalog (for example Send email with Gmail) and sign in to Google, which creates "
-                    "it, then run the import again. The agents are imported without email for now."),
+        "missing": ("No Google connection (google_ibm_...) in this environment. Set up Orchestrate's prebuilt "
+                    "Google connection and sign in to Google, then run the import again. The agents are imported "
+                    "without email for now."),
     },
 }
 

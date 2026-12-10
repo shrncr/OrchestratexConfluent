@@ -1,8 +1,7 @@
-"""send_email_gmail: send one plain-text email through the Gmail API, signed in with the Google OAuth
-connection that already exists in your Orchestrate environment.
+"""send_email_gmail: send one plain-text email through the Gmail API, signed in with Orchestrate's
+prebuilt Google OAuth connection.
 
-That connection (app id google_ibm_<8 characters>, e.g. google_ibm_184bdbd3) is created when someone adds
-a Google tool from the Orchestrate catalog and signs in to Google. The import scripts find it, configure it
+That connection has the app id google_ibm_<8 characters>, e.g. google_ibm_184bdbd3. The import scripts find it, configure it
 for draft and live where it has no configuration yet, and replace GOOGLE_APP_ID below with its app id, so
 this file never needs editing (pass --google-connection to pick one yourself).
 

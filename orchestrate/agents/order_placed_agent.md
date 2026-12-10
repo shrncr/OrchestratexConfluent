@@ -66,9 +66,8 @@ record and no email.
 
 Email goes through **`send_email_gmail`** (`tools/gmail_tool.py`), a custom tool that calls the Gmail API
 over HTTPS:
-- **Connection:** it borrows the **Google OAuth connection that already exists** in your environment, the
-  one created when a Google tool is added from the Orchestrate catalog and someone signs in to Google. Its
-  app id looks like `google_ibm_<8 characters>`, for example `google_ibm_184bdbd3`. The import finds it,
+- **Connection:** it borrows Orchestrate's **prebuilt Google OAuth connection**, signed in to the Google
+  account that sends the emails. Its app id looks like `google_ibm_<8 characters>`, for example `google_ibm_184bdbd3`. The import finds it,
   configures it for draft and live where it has no configuration yet (`--type team --kind
   oauth_auth_code_flow`; an existing configuration is never changed), and writes its app id into the tool
   (`GOOGLE_APP_ID`). The tool is then imported with `--app-id google_ibm_…`. Nothing to copy by hand; if the
@@ -85,9 +84,9 @@ over HTTPS:
 
 ## Set up email
 
-1. Make sure the environment has the Google connection. If nobody has added a Google tool yet: open the
-   catalog, add **Send email with Gmail**, sign in to the Google account that should send the demo
-   emails, and approve the access it asks for. That creates `google_ibm_<8 characters>`.
+1. Set up Orchestrate's prebuilt Google connection (`google_ibm_<8 characters>`): sign in to the Google
+   account that should send the demo emails, and approve the access it asks for. The Gmail tool is the
+   lab's own code; it only borrows this connection.
 2. Run the import. It prints the Google connection it found and configures it for draft and live if needed.
    When it asks which address should receive the demo emails, enter your own (or pass
    `--lab-inbox you@gmail.com`).

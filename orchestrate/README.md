@@ -38,9 +38,9 @@ Each agent has a `.md` with what it does, a walkthrough of the agent, notes on t
    `orchestrate env add -n lab -u <your instance URL>` then `orchestrate env activate lab`
    (it asks for your API key).
 3. Optional:
-   - **Google connection (email):** the Gmail tool uses the environment's existing Google OAuth connection
-     (`google_ibm_<8 characters>`). If there isn't one yet, add **Send email with Gmail** from the
-     Orchestrate catalog and sign in to Google, which creates it. The import finds it by itself. See "Set up
+   - **Google connection (email):** the Gmail tool is custom, but it signs in through Orchestrate's prebuilt
+     Google OAuth connection (`google_ibm_<8 characters>`). Sign in to Google on that connection. The import
+     finds it by itself. See "Set up
      email" in `agents/order_placed_agent.md`. Without it, the agents are imported without email (they report
      `email_delivery: skipped`); run the import again with `--keep-credentials` once it exists.
    - A **Slack incoming webhook URL**, so sales rep alerts and late-order escalations are posted to a channel.
